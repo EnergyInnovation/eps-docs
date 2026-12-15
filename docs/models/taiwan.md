@@ -22,7 +22,7 @@ We would like to acknowledge the following people who helped adapt the Energy Po
 
 # Version History
 
-### **3.4.9 - December 21, 2026**
+### **3.4.9 - December 18, 2026**
 
 * Data updates
   * Extends historical data coverage using Taiwan's 2026 National Greenhouse Gas Inventory Report, covering emissions through 2024, and Energy Balance Sheets and electricity statistics through 2025.
