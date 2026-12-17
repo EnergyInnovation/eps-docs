@@ -56,6 +56,123 @@ The inclusion of a reviewer on this list does not imply endorsement of the model
 
 ## Version History
 
+### **5.0.0 - &lt;date TBD&gt;**
+<!-- TODO: release date -->
+
+* New Features
+  * Adds a steel module with seven production pathways (blast furnace, blast furnace with CCS, natural gas direct reduced iron, hydrogen direct reduced iron, molten oxide electrolysis, aqueous electrolysis, scrap electric arc furnace) on a new Industry - Steel view, with cost-driven pathway choice, capacity relining and closure decisions, and process CO2 calculated from each pathway's feedstock carbon
+  * Adds a cement module with five clinker pathways (dry kiln, dry kiln with CCS, electric kiln, electric kiln with CCS, alternative chemistry cement), kiln overhaul-or-replace decisions and capture retrofits; adds cement carbonation CO2 uptake as an output, with a control setting to include it in total emissions (off by default)
+  * Adds a chemicals module with four abatement options (hydrogen injection into syngas, electrified cracker heat, bio feedstock, recycled plastic feedstock), replacing the generic industrial feedstock shifting lever
+  * Adds a family of clean-materials levers: for steel and cement, purchase commitments, carbon contracts for difference, low-carbon production tax credits, CO2 intensity standards, pathway capital subsidies and R&D, plus a lower cost of capital for steel; for chemicals, purchase commitments, an abatement payment that can be set as a fixed-term contract for difference with a strike price locked at signing, and a CO2e intensity standard
+  * Adds steel and cement levers for pathway mandates, a steel reline moratorium, furnace and kiln performance standards, capacity replacement rules, furnace and kiln fuel shifting, efficiency requirements for relined furnaces and overhauled kilns, the cement content of concrete, and steel scrap supply and scrap import limits
+  * Adds a lever for material efficiency that reduces the materials each industry buys from other industries, and the trade and freight that move them, with part of the gross saving spent on design and engineering work
+  * Adds levers for remanufacturing, as a share of each industry's technical potential for all buyers and for government purchases: remanufactured products are bought at a discount in place of some new ones, with an imported share, a cut in the parts and materials the remanufacturer buys, and lower steel use and scrap supply
+  * Tracks industrial equipment as a stock by industry, process and year of purchase, with age-based retirement, and splits industrial heat into five temperature bands
+  * Models waste heat recovery and process efficiency as industry-specific measures that firms adopt based on payback, with new levers for a minimum deployment, a capital subsidy and a performance subsidy; these replace the waste heat recovery and installation and system integration levers, and cogeneration is modeled separately as industrial combined heat and power (see below)
+  * Replaces the early facility retirement lever with a minimum share of start-year equipment retired, by industry and process
+  * Splits the industrial equipment efficiency standard into separate levers for electric equipment and for equipment that burns fuel
+  * Industrial equipment chooses fuels with a relative-cost logit based on lifetime installed, fuel, tax, carbon price and subsidy costs, with a behavioral hurdle-rate premium
+  * Replaces the shift-to-hydrogen industrial lever with a shift to an alternate fuel, and applies both shifting levers to newly bought equipment only; adds a lever for the percent reduction in industrial electricity price by industry
+  * Limits industries' own byproduct fuels to what production yields, lets industries sell surplus by-product gas (freed cracker off-gas, captured methane and by-product gas that is no longer burned) into the national gas supply with an input for the share sold by industry, and raises the price of biomass with national demand along a supply curve
+  * Adds industrial combined heat and power (CHP) on a new Industry - CHP view: existing CHP follows the heat fuel it serves, plants buy from the grid the electricity they lose when CHP shrinks, and steam boilers can convert to CHP when the payback is short; adds levers for a conversion standard, a capital subsidy, a production subsidy and standby charge reform
+  * Lets the share of district heat from CHP fall when the power plants that supply it generate less than in BAU, with inputs that flag the plant types (the U.S. flags none)
+  * Adds a CO2 storage capacity limit: the transportation and storage cost of captured CO2 rises as injection approaches a region's yearly injection capacity, up to a backstop cost, for power, industry (including cement and steel) and hydrogen capture, with a lever for added injection capacity and a BAU capacity input
+  * Adds a steel lever for the share of scrap charged into the converters of blast furnace steel mills: more scrap replaces molten iron, so less ore, coke, coal and process CO2 per ton of steel, and the model adds coal for heat past the share where the converter's own heat can melt it
+  * Adds cement levers for a minimum blended cement share and an additional non-clinker content of Portland cement, which set the mix of cement types sold and lower the clinker-to-cement ratio, and a raw meal lever that replaces part of the limestone in kiln feed with non-carbonate materials
+  * Adds a labor market offset to the input-output model: pay responds to the unemployment rate, and the pay change lowers hiring in other industries and raises the labor force, which limits net job, value added and compensation changes (control setting 'BELMO Boolean Enable Labor Market Offset', on by default, with inputs for the no-policy unemployment rate, the pay responses and the adjustment time)
+  * Lets the electricity pollutant emissions intensity improvement rate change by year for each pollutant and power plant type, so a region can represent a pollution control program that phases in and then ends
+  * Lowers the capital cost of industrial heat pumps as worldwide deployment grows (endogenous learning)
+  * Finances industrial equipment purchases over a repayment period, with loan payments, interest and lender revenue tracked in the industry cash flows
+  * Delivers the industrial cost of capital lever through a choice of government instruments (interest buydown, credit guarantee, green bank or pure derisking)
+  * Makes clean industrial heat investment and production tax credits explicit by fuel and equipment vintage, with an industry eligibility setting
+  * Adds industrial thermal batteries as a heat option, with their own subsidies
+  * Rebuilds industry CCS around cost: each industry captures the share of its CO2 that is cost-effective at the value of capture, using retrofit cost curves, a construction lag and a build pace; replaces the "additional share of potential" lever with a minimum required share of CCS
+  * Adds levers for a percentage subsidy on CO2 transportation and storage costs in the electricity, industry and hydrogen sectors, and specifies the BAU and policy electricity CCS subsidies by power plant type
+  * Lets the carbon tax cover a chosen set of pollutants in each sector and subsector, set by input files (baseline) and a policy lever, replacing the all-or-nothing non-CO2 exemption setting and its policy toggle
+  * Lets the government pay for process emissions policies by policy, with a new government cash flow type
+  * Rebuilds the carbon tax border adjustment as an explicit border charge on imports based on their carbon content, with receipts, credit for carbon prices paid abroad, and rebates on exports; adds levers for pollution, steel and cement border fee rates and a tariff rate on imports
+  * Adds free allocation of carbon permits for industry, with an output-based benchmark and a rebate capped at covered emissions
+  * Reports emissions that move abroad through trade as 'Change in Foreign CO2e Emissions from Trade', replacing 'Induced Foreign Emissions'
+  * Calculates electricity prices separately for each customer group (each industry category, homes, businesses, data centers, vehicle charging, district heat and hydrogen, geoengineering), sorting supplier costs into energy, clean standard, capacity, and transmission and distribution costs and assigning each to the group that causes it
+  * Adds control settings for sharing electricity costs: the share of generation fixed costs allocated by peak load, and whether vehicle charging is billed at building rates
+  * Renames the electricity timeslices: the four average seasonal days are now representative days 1 to 4, and the peak days are now net peak days, with matching changes to inputs and outputs
+  * Builds industrial hourly load shapes by industry and process on the representative-day timeslices, and adds hourly electricity demand graphs by sector
+  * Tracks capacity factor improvements and expected capacity factors by vintage as level and rate structures
+  * Rebuilds hydrogen supply around plant stocks: existing plants run first, new plants choose their production pathway on cost, and hydrogen prices for every sector come from the modeled cost of new hydrogen
+  * Adds hydrogen levers for a production subsidy by pathway, a contract for difference, a capital grant, an R&D cut in capital cost, and required green and low carbon shares of hydrogen demand by sector and industry; removes the lever that shifted production between pathways
+  * Lets clean hydrogen be exported, with exports responding to cost relative to the world price, and counts hydrogen imports against required production
+  * Makes data centers a fourth building type with their own behind-the-meter generation and a data center setting on the buildings levers; their load had been a separate input added to electricity demand
+  * Finances building retrofit spending and distributed solar over a repayment period, with repayments in the buildings cash flow accounts
+  * Tracks vehicles by model year with Weibull survival curves, replacing the single average lifetime, and averages fleet fuel economy and annual mileage over the vintages in the fleet
+  * Adds a vehicle load factor policy that reduces vehicle-miles for the same passenger-miles or ton-miles
+  * Expands the input-output model to 52 industries and calculates the Leontief inverse inside the model, so buy-in-region, import substitution and material efficiency change the multipliers each year
+  * Makes business-as-usual jobs per unit of output and pay per job follow input trends, and applies the same jobs-per-output trend to policy job changes; this replaces the labor productivity growth input (LPGRbIC), which had reduced policy job changes but not business-as-usual jobs
+  * Builds fuel price, fuel tax and carbon price paths for future years: industrial equipment choices value them over the equipment's lifetime, and new power plants see five-year-forward baseline fuel prices and taxes (the policy's additional fuel tax and carbon tax enter power plant decisions at this year's rates)
+  * Adds graphs of the change in household energy spending, in total and per household
+  * Adds fossil fuel use by end use outputs and graphs, and a district heat production by fuel graph
+  * Adds two output graphs each for steel, cement and chemicals on their sector views, with matching output variables for the web app
+  * Adds a business-as-usual structure to the geoengineering sector, with BAU shares of direct air capture and enhanced rock weathering potential as input data
+* Accuracy Improvements
+  * Industrial energy use follows the equipment in service, so efficiency policies reach energy use as equipment turns over
+  * Industrial equipment capital costs are on an installed basis, with spending split between equipment makers and installers
+  * Keeps government transfer payments to industries out of the costs that drive their competitiveness and out of the demand that drives the input-output model
+  * Chemical plants' feedstock purchases are valued at hub prices
+  * The Cement Clinker Substitution lever lowers the clinker-to-cement ratio in the cement module, with costs for substitute materials, processing heat and calcined clay plants; slag and fly ash supply follows blast furnace hot metal production and coal generation, and calcined clay fills any shortfall
+  * Cement imports respond to relative cost and to the cement border fee
+  * Splits oil and gas extraction process emissions and abatement potential between oil and natural gas, so they follow crude oil and natural gas production separately
+  * Import substitution uses a constant-elasticity share form, exports depend on the region's share of the world market (new input EMSbIC), and the domestic content share applies to purchases that can be imported, not to changes in domestic production or exports
+  * Accounts for time-limited production and CCS subsidies in the expected capacity factors of new power plants
+  * Uses a shared minimum width (0.05 $/MWh) for all dispatch bid distributions, matching how Vensim's allocation functions treat narrow distributions
+  * Limits distributed solar output to each building type's electricity demand in every hour, not its annual total
+  * Retrofit spending goes to construction and the other industries that do the work, and wholesale, retail and freight markups on new building equipment go to trade and transport; the envelope efficiency standard now has costs
+  * Splits policy-driven travel changes between fleet size and use per vehicle, and computes fuel use from vehicle distance and fuel economy
+  * Hydrogen capital cost uses NETL case 1 and case 4 for reforming and coal gasification, and plant air pollutant emissions use published plant data where available
+  * CCS capture energy uses NETL data for iron and steel, cement and hydrogen, and capture capital and operating costs use NETL data for iron and steel
+  * Industry categories pay different electricity prices in the start year, based on survey data on prices by industry
+  * Gives district heat CHP conversion cost its own input, assigns LULUCF cash flows to forestry and logging, and lets the cash-flow checks account for government transfers
+  * Gives district heat and hydrogen supply separate fuel cost and carbon tax variables
+  * Leaves byproduct fuels that industries make and burn on site out of the response of fuel exports to domestic fuel use
+  * The carbon tax rebate for industrial CCS covers combustion CO2 only, because the tax on process CO2 is already charged after capture
+  * Hydrogen plants receive a carbon tax rebate for the CO2 they capture, and public support for hydrogen with capture is a production subsidy by pathway instead of the per-ton industry CCS subsidy
+  * A run with no policies gives exactly the BAU result: in a default run of the U.S. EPS, all 1,501 policy and BAU variable pairs match
+  * Updates guidance for the demand response lever to state both nameplate and available capacity
+* Bug Fixes
+  * Applies the 70% performance factor in the U.S. input for potential additional demand response capacity once instead of twice, which had overstated it by about 12.4 GW in every year
+  * Measures peak electricity load growth for distribution costs against the model's own start-year peak
+  * Fixes the units of the capture energy input for industry and hydrogen CCS (capture energy use had been about one million times too small)
+  * Keeps the macroeconomic production feedback out of the industry revenue booked to the input-output model, so its supply chain effect is not counted twice
+  * Scales hybrid power plant battery cost to the size of the battery at the plant for the energy cost as well as the power cost
+  * Builds BAU spur line costs on BAU new capacity excluding retrofits, as the policy case does
+  * Switches on scheduled grid battery mandates and LCFS vehicle type lists when the scheduled value is above zero, not only when the schedule reaches 1
+  * Measures the percent change in buildings fuel cost against the BAU cost
+  * Divides the change in natural gas demand that drives gas pipeline industry production by BAU use plus BAU exports
+  * Calculates the percentage points each industry contributes to GDP on BAU GDP, so contributions sum to the percent change in GDP
+  * Counts geothermal in non-fossil primary energy, and divides by all primary energy
+  * Includes CCS power plants and hydrogen turbines in energy-related emissions by fuel
+  * Applies the buy-in-region change in domestic content share to buyers' spending, not to output that had already been multiplied by the domestic content share
+  * Projects the U.S. number of employed people by age group, instead of applying the employment rate of people 16 and over to the whole population (200.7 million employed in 2025 becomes 164.7 million)
+  * Converts U.S. health incidence from per short ton to per metric ton of pollutant, which raises health effects by about 10 percent
+  * Averages quarterly U.S. sales tax receipts stated at annual rates instead of summing them (the average sales tax rate falls from 5.1 to 1.3 percent)
+* Data Updates
+  * Adds input data for the steel module (`InputData/indst/_steel`), the cement module (`_cement`) and the chemicals module (`_chemicals`)
+  * Completes the move of U.S. business-as-usual industrial fuel use, including iron and steel, to the Energy Information Administration's Annual Energy Outlook (AEO) 2026, Alternative Electricity and Transportation case, with coal by industry from EPA facility reports, and takes 2025 to 2027 petroleum prices from the October 2026 Short Term Energy Outlook
+  * Splits the U.S. input-output, employment, compensation, value added and output inputs from 42 to 52 industries (OECD 2022, BEA 2017 and 2024, and BLS data), and replaces the input Leontief inverse matrices (TLIM and DLIM) with the input-output table itself (TIOT)
+  * Adds inputs for electricity prices by industry category and the share of electricity delivered at distribution voltage
+  * Re-checks U.S. inputs against their sources. The main changes:
+    * Industry: splits the AEO Miscellaneous Finished Goods group by MECS 2018 fuel shares
+    * Electricity: grid battery start-year capacity from the end-2024 EIA-860 operable stock, planned retirements updated to the November 2026 EIA Electric Power Monthly (Table 6.6), the 45U existing-nuclear credit scaled to the share of its full value that Treasury cost estimates imply, and 2024 global wind and solar capacity as the starting point for learning
+    * Buildings: start-year distributed solar matched to the EIA Short Term Energy Outlook for end-2024, and commercial coal share by year from AEO 2026
+    * Transportation: gasoline ethanol share by year from AEO 2026, fuel taxes from AEO per-gallon rates, and passenger fares and several vehicle costs converted to 2012 dollars
+    * Land use: afforestation offset for 2023 to 2029 from same-year EPA abatement potentials
+  * Updates U.S. home and business load shapes to actual 2012 weather and Eastern Standard Time, and moves vehicle charging and rail shapes to Eastern time
+  * Replaces the hydrogen pathway share and efficiency inputs with inputs for fuel intensity, start-year capacity, retirement, shareweights, subsidy duration, plant pollutant emissions, water use and exports
+  * Adds inputs for the new structures: `indst/ICHP` (industrial CHP), `indst/REM` (remanufacturing), `indst/SoSBGS` (share of surplus by-product gas sold), `ccs/BCSIC` and `ccs/CSCbU` (CO2 storage capacity and cost), `dist-heat/BESSDHC` (district heat CHP plant types), `io-model` inputs for the labor market offset (`BUR`, `LMPR`, `LMAT`) and material efficiency (`MESWbIC`, `MEICSoGS`, `MEISSbIC`), `ctrl-settings/BELMO`, cement inputs by material and cement type (`indst/_cement/CTI`, `CBSS`, `CRMSC`, and a restructured `CSMI`), chemicals credit settings and CCfD two-sided share (`indst/_chemicals/BFI`, `CCTSS`) and steel converter scrap inputs (`indst/_steel/SCS`)
+  * Splits the electricity pollutant emissions intensity improvement input (`fuels/PEIIR`) into one file per pollutant with a yearly series by power plant type
+  * Adds `bldgs` inputs for data center behind-the-meter capacity, retrofit repayment period, and retrofit spending by recipient industry
+  * Replaces several `trans` inputs with vintage-based inputs (fuel economy, survival curve and mileage by vintage); passenger rail now uses NTD 2024 and Amtrak data
+  * Adds input files for the list of vintages (`plcy-schd/V`) and the vintages tracked for equipment installed during the run (`ctrl-settings/MRV`), and moves 'FYIbFP' (first year impacted by future policies) to `ctrl-settings`
+  * Removes the web app levers that the model no longer has, and adds web app rows for every new policy lever
+
 ### **4.0.7 - October 1, 2026**
 
 * New Features
