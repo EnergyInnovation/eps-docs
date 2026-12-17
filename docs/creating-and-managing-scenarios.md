@@ -10,17 +10,17 @@ The creation of multiple scenarios is handled via the "Simulation results file n
 
 ![Simulation results file name control](/img/creating-and-managing-scenarios-FileNameControl.png)
 
-Results of each simulation are automatically saved into the same folder as the model file itself.  Results files have the extension ".vdf".  
+Results of each simulation are automatically saved into the same folder as the model file itself.  Results files have the extension ".vdfx".  
 
-If you perform simulations using the "Sim Setup" and "Simulate" buttons, the process for creating multiple scenarios is very straightforward.  Simply edit the name in the "Simulation results file name" control before pressing the "Simulate" button.  Results will be saved to a new .vdf file with that name.
+If you perform simulations using the "Sim Setup" and "Simulate" buttons, the process for creating multiple scenarios is very straightforward.  Simply edit the name in the "Simulation results file name" control before pressing the "Simulate" button.  Results will be saved to a new .vdfx file with that name.
 
-If you perform simulations using the "SyntheSim" button, the process is more complex, because you can create an unlimited number of scenarios during the same SyntheSim session.  At the time you push the "SyntheSim" button, and while you change the sliders on the "Policy Control Center" sheet, no scenarios will be saved to the model folder.  Vensim will wait until you exit SyntheSim mode (by pushing the "Stop Setup" button) before writing any .vdf files.
+If you perform simulations using the "SyntheSim" button, the process is more complex, because you can create an unlimited number of scenarios during the same SyntheSim session.  At the time you push the "SyntheSim" button, and while you change the sliders on the "Policy Control Center" sheet, no scenarios will be saved to the model folder.  Vensim will wait until you exit SyntheSim mode (by pushing the "Stop Setup" button) before writing any .vdfx files.
 
-During the SyntheSim session, you may change the text in the "Simulation results file name" control.  Each time you change the name, Vensim remembers the values that all variables had at the time you changed the name and assigns those variables to the name that was in the "Simulation results file name" field before the change.  When you are ready to stop using SyntheSim mode and press the "Stop Setup" button, Vensim assigns the current variable values to the name that is then in the "Simulations results file name" field.  Then it will create all of the .vdf output files at once.  Therefore, in order to create multiple scenarios, the correct procedure is to set the name you want, then set the controls for that scenario, then set the name you want for the next scenario, then set the controls for that scenario, and so forth.
+During the SyntheSim session, you may change the text in the "Simulation results file name" control.  Each time you change the name, Vensim remembers the values that all variables had at the time you changed the name and assigns those variables to the name that was in the "Simulation results file name" field before the change.  When you are ready to stop using SyntheSim mode and press the "Stop Setup" button, Vensim assigns the current variable values to the name that is then in the "Simulations results file name" field.  Then it will create all of the .vdfx output files at once.  Therefore, in order to create multiple scenarios, the correct procedure is to set the name you want, then set the controls for that scenario, then set the name you want for the next scenario, then set the controls for that scenario, and so forth.
 
 For example, before pressing the SyntheSim button, I change the "Simulation results file name" to "CarbonTaxOnly."  I enter SyntheSim mode, then set the "Carbon Tax" lever to a non-zero value.  Then I change the "Simulation results file name" to "RenewablePortfolioStandardOnly."  I set the "Carbon Tax" lever back to zero, then set the "Additional Renewable Portfolio Std Percentage" lever to a non-zero value.  Finally, I change the name in the "Simulation results file name" field to "BothPolicies."  Now I set the "Carbon Tax" slider to a non-zero value, then push the "Stop Setup" button.  Vensim writes three output files: one with each of my chosen names, containing the associated policy settings and results.
 
-Using the same name as an existing .vdf file at any point during this process will cause Vensim to overwrite that .vdf file with a new one.  Vensim will sometimes (not always) prompt you about overwriting a file whose name matches the one in the "Simulation results file name" field at the time you push the "Simulate" or "SyntheSim" button.  Once you are in SyntheSim mode, Vensim will _never_ prompt you before overwriting a file whose name matches one you set in the "Simulation results file name" field.  Here is a screenshot of the dialogue Vensim will sometimes provide before overwriting a scenario file:
+Using the same name as an existing .vdfx file at any point during this process will cause Vensim to overwrite that .vdfx file with a new one.  Vensim will sometimes (not always) prompt you about overwriting a file whose name matches the one in the "Simulation results file name" field at the time you push the "Simulate" or "SyntheSim" button.  Once you are in SyntheSim mode, Vensim will _never_ prompt you before overwriting a file whose name matches one you set in the "Simulation results file name" field.  Here is a screenshot of the dialogue Vensim will sometimes provide before overwriting a scenario file:
 
 ![Overwrite prompt dialogue box](/img/creating-and-managing-scenarios-OverwritePrompt.png)
 
@@ -62,10 +62,10 @@ Select the "RenewablePortfolioStandard" scenario and click the
 panes.  The "RenewablePortfolioStandard" scenario moves to the
 "Available" area and is no longer loaded.  It will not appear
 on charts or tables generated in Vensim.  However, the data
-file, "RenewablePortfolioStandard.vdf," remains in the model
+file, "RenewablePortfolioStandard.vdfx," remains in the model
 folder until it is deleted or overwritten.  It can be moved
 back to the "Loaded" pane by pushing the `>>` button, and it
 will again be included in graphs and tables.
 
 ---
-*This page was last updated in version 4.0.4.*
+*This page was last updated in version 5.0.0.*

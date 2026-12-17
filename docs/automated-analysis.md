@@ -23,7 +23,7 @@ The Python scripts rely on output variable lists, text files that include the na
 - `OutputVarsToExport.lst`
 - `OutputVarsForCarbonCapToTaxScript.lst`
 
-Three of the Python scripts rely on the `OutputVarsToExport.lst` file to know which variables to save, while the `CreateCarbonCapToTaxScript.py` script has its own output variable list.
+Two of the Python scripts (`CreateCombinationsScript.py` and `CreateDataLoggingScript.py`) rely on the `OutputVarsToExport.lst` file to know which variables to save. `CreateContributionTestScript.py` reads `OutputVarsForWedgeDiagram.lst` instead, and the `CreateCarbonCapToTaxScript.py` script has its own output variable list.
 
 ## Required Software
 
@@ -70,4 +70,4 @@ More detailed instructions about how to use each Python script are available on 
 5. Wait for Vensim to complete the series of runs.  Results will be found in a tab-separated values (`.tsv`) file inside the EPS model folder.  The name of the results file varies depending on which Python script you used.  You may open and graph the results in a spreadsheet program.
 
 ---
-*This page was last updated in version 3.0.0.*
+*This page was last updated in version 5.0.0.*

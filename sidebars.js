@@ -64,10 +64,20 @@ const sidebars = {
         'transportation-sector-cash',
         'electricity-sector-main',
         'electricity-sector-cash',
+        'electricity-sector-rates',
         'buildings-sector-main',
         'buildings-sector-cash',
         'industry-ag-main',
         'industry-ag-cash',
+        'industry-cement',
+        'industry-chemicals',
+        'industry-chp',
+        'industry-efficiency-measures',
+        'industry-financing',
+        'industry-fuel-choice',
+        'industry-steel',
+        'industry-thermal-batteries',
+        'industry-trade-and-border-measures',
         'district-heating',
         'hydrogen-supply',
         'lulucf',
@@ -101,7 +111,8 @@ const sidebars = {
             'hydrogen-vehicle-mandate',
             'low-carbon-fuel-standard',
             'reduce-range-anxiety-charging-time',
-            'transportation-demand-management'
+            'transportation-demand-management',
+            'vehicle-loading'
           ]
         },
         {
@@ -141,17 +152,33 @@ const sidebars = {
           type: 'category',
           label: 'Industry Policies',
           items: [
+            'blended-cement-and-raw-meal',
             'cement-clinker-substitution',
+            'chemicals-abatement-options',
+            'clean-industrial-heat-subsidies',
+            'clean-materials-contracts-for-difference',
+            'clean-materials-purchase-commitments',
+            'co2-intensity-standards-for-materials',
             'cogeneration-and-waste-heat-recovery',
             'early-retirement-of-industrial-facilities',
             'industry-energy-efficiency-standards',
             'improved-system-design',
+            'industrial-chp-policies',
+            'industrial-financing-support',
             'industry-elec-and-hydrogen',
+            'industrial-fuel-switching',
+            'low-carbon-production-tax-credit',
             'material-efficiency-longevity-reuse',
+            'remanufacturing',
             'methane-capture',
             'methane-destruction',
+            'production-pathway-capital-support',
             'avoid-f-gases',
             'reduce-fuel-exports',
+            'steel-and-cement-fuel-shifting-and-efficiency',
+            'steel-and-cement-pathway-mandates-and-retirement',
+            'steel-scrap-supply',
+            'thermal-battery-subsidies',
             'water-conservation-waste-reduction',
             'worker-training'
           ]
@@ -175,12 +202,27 @@ const sidebars = {
         {
           type: 'category',
           label: 'District Heat and Hydrogen Policies',
-          items: ['convert-non-chp-heat-production', 'district-heat-fuel-switching', 'switch-hydrogen-production-pathway']
+          items: [
+            'convert-non-chp-heat-production',
+            'district-heat-fuel-switching',
+            'hydrogen-capital-grants',
+            'hydrogen-contracts-for-difference',
+            'hydrogen-production-subsidy',
+            'required-clean-hydrogen-shares',
+            'switch-hydrogen-production-pathway'
+          ]
         },
         {
           type: 'category',
           label: 'Cross-Sector Policies',
-          items: ['carbon-capture-and-sequestration', 'carbon-tax', 'end-existing-subsidies', 'fuel-taxes']
+          items: [
+            'border-fees-and-tariffs',
+            'carbon-capture-and-sequestration',
+            'carbon-tax',
+            'end-existing-subsidies',
+            'free-allocation-of-carbon-permits',
+            'fuel-taxes'
+          ]
         },
         {
           type: 'category',
