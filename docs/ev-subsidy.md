@@ -10,3 +10,10 @@ EV subsidies are typically seen as a temporary measure.  Once EV technology brin
 Any reduction or withdrawl of subsidies should be done gradually, according to a schedule announced years in advance, to allow vehicle makers and consumers time to adjust.
 
 *For a more detailed discussion, see [the applicable chapter](https://docs.energypolicy.solutions/dcs/policies/electric-vehicle-policies/) of Designing Climate Solutions, our book on smart energy and climate policy design.*
+
+## How the EPS Models It
+
+EV subsidies lower the upfront price of new electric vehicles in the cost comparison that allocates new vehicle sales among technologies. See the [new vehicle price section](transportation-sector-main#ev-subsidy) of the transportation page. A subsidy shifts sales toward the subsidized technologies. It does not change how many new vehicles are bought in total, because that number comes from the fleet needed and the surviving fleet (see [Calculating Number of New Vehicles](transportation-sector-main#calculating-number-of-new-vehicles)). Vehicles bought in each year join that year's vintage and leave the fleet by age, so the effect on the fleet and on fuel and electricity use builds over time as the older vintages retire.
+
+---
+*This page was last updated in version 5.0.0.*

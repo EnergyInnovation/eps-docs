@@ -19,7 +19,7 @@ Policy-related change in spending on vehicles includes several components, inclu
 
 ### Change in Vehicle Costs
 
-We calculate the number of newly sold vehicles, vehicle prices (before subsidies), and battery prices on the [Transportation Sector (main) page](transportation-sector-main). We then multiply these values in both the policy and the BAU cases to find the total amount spent on batteries and non-battery manufacturing. The difference in the amount spent between the two cases reflects the policy-driven change in vehicle spending. This is meant to reflect the total change in cash flow due to vehicle purchases, not the price ultimately paid by the consumer that may be lower due to government subsidies. As the revenues from each component is fed to different sectors, we also break out the amount spent on vehicle markups. Generally speaking, battery spending is fed to the electrical equipment sector, vehicle markups go to auto manufacturers, and the remainder are spread across various industries. 
+We calculate the number of newly sold vehicles, vehicle prices (before subsidies), and battery prices on the [Transportation Sector (main) page](transportation-sector-main). The number of newly sold vehicles reflects the BAU fleet needed, the vehicles surviving from earlier years, and any policy change in travel or vehicle loading (see [Calculating Number of New Vehicles](transportation-sector-main#calculating-number-of-new-vehicles)), so policies that reduce travel or raise loading reduce vehicle purchases and the spending on them. We then multiply these values in both the policy and the BAU cases to find the total amount spent on batteries and non-battery manufacturing. The difference in the amount spent between the two cases reflects the policy-driven change in vehicle spending. This is meant to reflect the total change in cash flow due to vehicle purchases, not the price ultimately paid by the consumer that may be lower due to government subsidies. As the revenues from each component is fed to different sectors, we also break out the amount spent on vehicle markups. Generally speaking, battery spending is fed to the electrical equipment sector, vehicle markups go to auto manufacturers, and the remainder are spread across various industries. 
 
 ![calculating change in vehicle costs](/img/transportation-sector-cash-VehPrice.png)
 
@@ -37,11 +37,13 @@ Similarly, we multiply the battery subsidy values by the number of vehicles sold
 
 ### Change in Other Transportation Costs
 
-We also calculate the change in the following costs for vehicles: vehicle maintenance, insurance, parking, and licensing/registration/property taxes. These sections find the corresponding costs in both the policy and BAU cases by multiplying cost per vehicle by the number of vehicles in the fleet (not the number of newly sold vehicles, as these costs occur every year of the model run). For example, see the screenshot for the change in vehicle maintenance costs below:
+We also calculate the change in the following costs for vehicles: vehicle maintenance, insurance, parking, and licensing/registration/property taxes. These sections find the corresponding costs in both the policy and BAU cases by multiplying cost per vehicle by the number of vehicles in the fleet ('Vehicles', the total across all vintages after this year's purchases and retirements; it is not the number of newly sold vehicles, as these costs occur every year of the model run). Because the fleet is tracked by vintage and vehicles retire by age (see [Tracking the Vehicle Fleet](transportation-sector-main#tracking-the-vehicle-fleet)), a policy that lowers vehicle purchases lowers these costs only as fast as the fleet turns over. For example, see the screenshot for the change in vehicle maintenance costs below:
 
 ![calculating change in vehicle maintenance costs](/img/transportation-sector-cash-VehMaintenance.png)
 
-We also calculate the change in transport fares paid. We take input data on fares per unit cargo distance and multiply by the cargo distance transported in both the policy and BAU cases. 
+We also calculate the change in transport fares paid. We take input data on fares per unit cargo distance and multiply by the cargo distance transported in both the policy and BAU cases. Fares are charged on cargo distance (passenger-miles and ton-miles), so a change in vehicle loading, which changes vehicle distance but not cargo distance, does not change fare spending.
+
+In the U.S. input data, fares are nonzero only for buses, passenger aircraft and passenger rail ($ per passenger-mile). They come from the Bureau of Transportation Statistics' National Transportation Statistics, Table 3-20 (aircraft and rail), and the American Public Transportation Association's 2021 Fact Book (bus), converted to 2012 dollars with the consumer price index (CPI-U) and held constant in real terms. All freight fares, and fares for cars, ships and motorbikes, are zero.
 
 ![calculating change in transport fares](/img/transportation-sector-cash-TransFares.png)
 
@@ -75,7 +77,11 @@ We also need to track which entities and ISIC codes receive money based on trans
 
 ![calculating change in EV subsidies and transport fares by entity](/img/transportation-sector-cash-SubsidyandFareRevenue.png)
 
-As with expenditures, we want to find the change in revenue by ISIC code for nonenergy industries only. We do this by mapping various categories of expenditures onto the most relevant ISIC code. For example, the amount spent on road vehicles is assigned to the ISIC code for the "motor vehicles, trailers, and semi-trailers" industry, and the amount spent on nonroad vehicles is assigned to the ISIC code for "other transportation equipment" industry. The change in revenue from subsidies for the nonenergy industries entity is assigned based on the percent of output provided by each ISIC code. The change in fare revenue for nonenergy industries is assigned to the ISIC code for "transportation and storage."
+As with expenditures, we want to find the change in revenue by ISIC code for nonenergy industries only. We do this by mapping various categories of expenditures onto the most relevant ISIC code. For example, the amount spent on light-duty vehicles, heavy-duty vehicles and motorbikes is assigned to the ISIC code for the "motor vehicles, trailers, and semi-trailers" industry (ISIC 29). Spending on ships and boats is assigned to ISIC 301, and spending on aircraft and rail vehicles to ISIC 302T309. Vehicle maintenance is assigned to the "wholesale and retail trade; repair of motor vehicles" industry (ISIC 45T47), parking to ISIC 52, and insurance to "financial and insurance activities" (ISIC 64T66).
+
+The change in revenue from subsidies for the nonenergy industries entity is assigned based on the percent of output provided by each ISIC code. The change in fare revenue for nonenergy industries is assigned entirely to ISIC 49 ("land transport and transport via pipelines"), including fares for air and water travel (ISIC 50 and 51 receive none).
+
+<!-- TODO: G54 (open, change-map item): confirm that sending all fare revenue to ISIC 49, including air and water fares, is intended. -->
 
 ![calculating change in revenue by ISIC code](/img/transportation-sector-cash-RevenuebyISIC.png)
 
@@ -84,4 +90,4 @@ Lastly, we also calculate the total transportation sector change in revenue by e
 ![calculating change in revenue by entity](/img/transportation-sector-cash-RevenuebyEntity.png)
 
 ---
-*This page was last updated in version 4.0.5.*
+*This page was last updated in version 5.0.0.*

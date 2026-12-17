@@ -8,3 +8,12 @@ The effectiveness of ZEV policies in reducing GHG emissions depends heavily on t
 For passenger heavy duty vehicles (HDVs), these policies can either require a minimum proportion of the fleet be electrified, or can require that cities invest in infrastructure to electrify the bus fleet.  For example, trolleybuses, which are common in many cities, draw power from electric lines place over streets.  Because individual heavy duty vehicles are harder to electrify given their power and weight requirements, it may be necessary to have this infrastructure in place prior to achieving high levels of vehicle electrification.
 
 *For a more detailed discussion, see [the applicable chapter](https://docs.energypolicy.solutions/dcs/policies/electric-vehicle-policies/) of Designing Climate Solutions, our book on smart energy and climate policy design.*
+
+## How the EPS Models It
+
+The Zero-Emission Vehicle Sales Standard sets a minimum share of new vehicle sales that must be zero-emission vehicles (ZEVs) in each subregion. Two levers set the requirement, one for each subregion and one region-wide. Which technologies count as ZEVs is an input that can be changed with a policy lever. The model first allocates new vehicles among technologies by cost. If the ZEV share is below the requirement, it scales ZEV sales up and non-ZEV sales down. See the [ZEV standard section](transportation-sector-main#ev-mandate) of the transportation page.
+
+The standard changes which technologies are bought. It does not change how many new vehicles are bought, because that number is set by the fleet needed and the vehicles that survive from earlier years (see [Calculating Number of New Vehicles](transportation-sector-main#calculating-number-of-new-vehicles)). ZEVs bought in a year join that year's vintage and stay in the fleet until they retire by age. The ZEV share of the fleet, and the resulting changes in fuel and electricity use, therefore trail the ZEV share of sales. The fleet changes faster for vehicle types with short lifetimes.
+
+---
+*This page was last updated in version 5.0.0.*
