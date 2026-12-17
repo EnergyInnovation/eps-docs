@@ -29,6 +29,7 @@ The EPS uses endogenous learning for the following technologies:
 - onshore wind capacity
 - offshore wind capacity
 - batteries (including the batteries inside electric vehicles and grid batteries)
+- industrial heat pumps (the electric equipment that supplies industrial heat below 200 degrees C)
 
 <a id="red-soft-costs"></a>
 
@@ -118,5 +119,42 @@ We compare the amount of battery capacity that exists in the current year to the
 
 The resulting fraction is used to reduce the cost of EV batteries (but not other EV components) in the Transportation sector, and to reduce the cost of grid batteries in the Electricity sector.
 
+### Industrial Heat Pumps
+
+Industrial heat pumps are a newer technology whose cost is expected to fall as more are built.  The industry sector uses endogenous learning for the capital cost of electric equipment that supplies heat below 200 degrees C, where heat pumps are the main electric technology.  Below 100 C, all of this equipment is a heat pump.  Between 100 and 200 C, it is a mix of heat pumps and electric boilers, and the mix differs by industry.  Learning applies only to the heat pump part of the cost.  Electric equipment for higher temperatures (resistance heaters, induction, and others) does not learn endogenously.
+
+The structure differs from the other technologies in two ways.  First, it compares cumulative deployment with the start-year total, rather than comparing each year with the one before.  Second, the learned cost is applied on the [Industry - Main](industry-ag-main) sheet, and there is no input cost series that can override it.  The Endogenous Learning sheet calculates the fraction by which the heat pump cost has fallen.
+
+<!-- SCREENSHOT NEEDED: View "Endogenous Learning" in EPS.mdl 5.0.0, section "Heat Pump Learning", showing 'New Industrial Heat Pump Heat Output Capacity', 'Cumulative Industrial Heat Pump Heat Output Deployed', 'Start Year Industrial Heat Pump Heat Output', 'BGHPC BAU Global Heat Pump Capacity', 'Heat Pump Capacity Outside Modeled Region Affecting Learning', 'Heat Pump Capacity Affecting Learning', 'Heat Pump Cost Reduction from Learning'. Suggested filename: endogenous-learning-HeatPumps.png -->
+
+**Experience.**  Industrial heat pumps share compressors, heat exchangers, and controls with heat pumps in buildings, so the experience base is all heat pumps worldwide, in buildings and in industry.  The input 'BGHPC BAU Global Heat Pump Capacity' gives the cumulative worldwide deployment in the BAU case, in BTU of heat output per year.  We split the experience into two parts, as for the other technologies.
+
+* Outside the modeled region: we subtract the region's own BAU deployment of industrial heat pumps from the global total, and discount the rest by 'FoTOMRAEL Fraction of Technology Outside Modeled Region Affecting Endogenous Learning' (see above), floored at zero ('Heat Pump Capacity Outside Modeled Region Affecting Learning').  Subtracting the region's own deployment lets the same global file serve every region.
+* Inside the modeled region: the start-year installed base of industrial heat pumps, plus the heat output of all heat pump equipment bought since ('Cumulative Industrial Heat Pump Heat Output Deployed').  We find each year's purchases from the energy use of newly bought electric equipment below 200 C, times 'IECCpUAEU Heat Pump Heat Output per Unit Electric Equipment Energy Use' (the heat that heat pumps deliver per unit of electricity used by the electric equipment, by industry and band) ('New Industrial Heat Pump Heat Output Capacity').  The count includes replacements, in the same way the other technologies count purchases.  The cumulative total is a stock, so this year's purchases lower the cost from next year, which avoids a loop between cost and purchases.
+
+The sum is 'Heat Pump Capacity Affecting Learning'.  The BAU case has its own copy of every step, built from BAU deployment, so the policy case can learn faster or slower than BAU if a policy changes how many heat pumps the region buys.
+
+**Cost reduction.**  We count the doublings of experience since the start year: the base-2 logarithm of 'Heat Pump Capacity Affecting Learning' divided by its start-year value ('Start Year Heat Pump Capacity Affecting Learning').  The ratio is floored at one, so costs never rise if the experience counted falls.  The cost reduction is:
+
+'Heat Pump Cost Reduction from Learning' = 'FoHPCSL Fraction of Heat Pump Cost Subject to Learning' x (1 - (1 - 'PDiHPCpDoC Perc Decline in Heat Pump Cost per Doubling of Capacity') ^ doublings)
+
+On the Industry - Main sheet, the capital cost of electric equipment below 200 C is multiplied by one minus the heat pump share of that cost ('IECCpUAEU Heat Pump Share of Electric Equipment Capital Cost') times the cost reduction ('Industrial Equipment Capital Cost per Unit Annual Energy Use after Heat Pump Learning').  The share is 1 below 100 C and lower between 100 and 200 C, where electric boilers make up the rest.  The learned cost then flows into the fuel choice and the cash flows; see [Industry - Fuel Choice and Equipment Costs](industry-fuel-choice).
+
+<!-- SCREENSHOT NEEDED: View "Industry - Main" in EPS.mdl 5.0.0, showing 'Industrial Equipment Base Capital Cost per Unit Annual Energy Use', 'IECCpUAEU Heat Pump Share of Electric Equipment Capital Cost', 'Industrial Equipment Capital Cost per Unit Annual Energy Use after Heat Pump Learning'. Suggested filename: endogenous-learning-HeatPumpCost.png -->
+
+**Turning learning off.**  Setting 'PDiHPCpDoC' or 'FoHPCSL' to zero makes the cost reduction zero in every year and leaves the model's results unchanged from a model without heat pump learning.
+
+**Input data.**  In the U.S. EPS:
+
+* 'BGHPC' is built from the International Energy Agency's Global Heat Pump Monitor 2026 (annual global heat pump sales, 2019 to 2025, and sales in 2035 under three scenarios), and from the IEA's *The Future of Heat Pumps* (2022) for the installed capacity in 2021 and equipment lifetimes.  Sales are run in a straight line to the scenario's 2035 value and then to 2050, using the ratio of 2050 to 2035 sales in the IEA's Energy Technology Perspectives 2024 (taken from a secondary summary).  The installed stock is rolled forward from 2021, and the series is converted to BTU of heat per year at 5,240 operating hours, the figure used for industrial heat pumps in the equipment cost workbook.  The default scenario is the IEA's Stated Policies Scenario.  The workbook includes alternatives, and the installed base includes some units used mainly for cooling, which makes the base higher and the learning slower.
+* 'PDiHPCpDoC' is 0.0586, or about 5.9 percent per doubling.  We set it so that the worldwide experience path in 'BGHPC' reproduces the cost decline that the Danish Energy Agency projects for industrial high-temperature heat pumps from 2025 to 2050 (the average of its up-to-125 C and up-to-150 C classes).  We do not use fitted learning rates from building heat pumps (for example, about 17 percent per doubling for Swiss heat pumps in 1980 to 2004), because they describe a different product.
+* 'FoHPCSL' is 1: the whole heat pump cost learns, since the rate is fitted to the whole cost.
+* 'FoTOMRAEL' is 0.25 in the U.S. data.
+* In the U.S. data, worldwide experience grows by about 2.7 doublings between 2025 and 2050.  At the rate above, this lowers the BAU heat pump cost by about 15 percent by 2050.  The U.S. is a small part of the experience base, so policies that raise U.S. heat pump purchases change the result only slightly.
+
+<!-- TODO: staff to confirm: the 'FoHPCSL' workbook describes the learning cost as the price of the heat pump unit alone, but the capital cost that learning reduces is on an installed basis (equipment plus installation); decide whether installation costs should learn -->
+
+<!-- TODO: verify against the primary document: the 2050 sales ratio in 'BGHPC' comes from a secondary summary of Energy Technology Perspectives 2024, as the workbook About tab states -->
+
 ---
-*This page was last updated in version 4.0.6.*
+*This page was last updated in version 5.0.0.*
