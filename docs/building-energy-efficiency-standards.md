@@ -12,3 +12,16 @@ Efficiency standards for appliances are designed as product standards or class-a
 Product standards are the preferred option for appliances because they require every model to meet a minimum efficiency level.  These kinds of appliance standards can also build in continuous improvement by requiring periodic updates based on best-in-class performance.  For example, a top runner program periodically (e.g., every five years) resets the minimum standard at a certain top-performing percentage (e.g., the top quartile or quintile).  A quantitative efficiency standard guarantees that all manufacturers adhere to the same rules and production criteria, ensuring fair market competition.
 
 *For a more detailed discussion, see [the applicable chapter](https://docs.energypolicy.solutions/dcs/policies/building-codes-appliance-standards/) of Designing Climate Solutions, our book on smart energy and climate policy design.*
+
+## How the EPS Models It
+
+The lever 'Reduction in E Use Allowed by Component Eff Std' sets the percentage reduction in energy use that newly sold components must achieve. It has a setting for each building component (heating, cooling and ventilation, envelope, lighting, appliances, other) and each building type (urban residential, rural residential, commercial, and data centers), and it is phased in over time by the policy implementation schedule. The default is zero everywhere. The model assumes newly sold components just meet the standard.
+
+A standard on the envelope component works as a multiplier on the heating and cooling energy of new components. It does not change the energy use of the envelope itself, which is zero.
+
+More efficient components cost more. The model raises spending on new building components in the policy case by the percent change in energy use times an elasticity of component price with respect to energy use ('EoCPwEU'), so a standard that cuts energy use by 10% with an elasticity of -1 raises spending on that component by 10%. The elasticity is set for each component, including the envelope, and each building type. The envelope standard is costed with the elasticity of envelope cost with respect to heating and cooling energy use, applied to baseline spending on the energy-relevant parts of the envelope. In the U.S. input data, the envelope inputs are built from PNNL's cost analysis of the 2021 International Energy Conservation Code and NAHB, Census, and Harvard Joint Center for Housing Studies spending data. Data center equipment spending is zero in the U.S. input data, so a standard aimed at data centers lowers their energy use without changing spending. See [Buildings Sector (cash flow)](buildings-sector-cash) for the sources and the cost chain, and [Buildings Sector (main)](buildings-sector-main#eff-stds) for the energy calculation.
+
+<!-- TODO: verify: the 10% example assumes the linear form 'BASoBC x (1 + percent change in energy use x elasticity)' read from 'Amount Spent on New Building Components'; elasticity of -1 is illustrative, not a U.S. input value -->
+
+---
+*This page was last updated in version 5.0.0.*

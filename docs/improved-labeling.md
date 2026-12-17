@@ -11,3 +11,14 @@ Appliance labeling works best as a complement to [appliance standards](building-
 
 Endorsement labels are cheaper due to their simplicity (e.g. either an appliance qualifies or it does not).  This provides manufacturers greater flexibility during their production processes, but allows appliances to remain qualified even as markets gradually shift toward higher levels of efficiency.  Comparative labels are more effective at motivating manufacturers to increase appliance efficiency, since they must compare their model’s performance directly to that of their competitors.
 
+## How the EPS Models It
+
+Improved labeling is an on-or-off policy. When it is on, newly sold components of the three non-data-center building types (urban residential, rural residential, and commercial) are more efficient by a percentage set for each building component and building type in the input 'PPEIdtIL Potential Percentage Eff Improvement due to Improved Labeling'. For data centers the improvement is zero. The improvement applies to components of all quality levels. In the U.S. input data, it is 2% for heating, cooling and ventilation, and appliances, and zero for the other components, taken from an ACEEE report on overcoming market barriers to energy efficiency (2013, http://www.aceee.org/sites/default/files/publications/researchreports/e136.pdf). The report studied appliance labeling, and the same percentage is used for heating, cooling and ventilation equipment and for commercial buildings. See [Buildings Sector (main)](buildings-sector-main#device-labeling).
+
+The policy has no program cost of its own in the model. Its efficiency gain raises spending on new building components through the elasticity of component price with respect to energy use, in the same way as an efficiency standard (see [Buildings Sector (cash flow)](buildings-sector-cash)).
+
+<!-- TODO: verify: no separate program cost found for this Boolean; the source citation is from the About tab of bldgs/PPEIdtIL (read from file) and the report was not opened -->
+
+---
+*This page was last updated in version 5.0.0.*
+
