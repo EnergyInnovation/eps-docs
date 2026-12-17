@@ -14,6 +14,7 @@ DAC involves significant energy inputs (for example, heat is used to regenerate 
 * Tax credits or other incentives, such as the 45Q tax credits in the United States
 * [A high carbon price](carbon-tax), which would pay DAC providers for the net carbon they remove from the atmosphere.  This would provide some financial incentive to engage in DAC.
 * Direct governmental funding of DAC on a large scale, akin to wartime spending
+* Added CO<sub>2</sub> storage capacity, because the CO<sub>2</sub> that DAC captures has to be injected into storage along with the CO<sub>2</sub> captured elsewhere.  In the EPS, DAC tons count toward use of a region's yearly injection capacity, so large DAC deployment can raise the transportation and storage cost that other CCS facilities pay once capacity is nearly full.  The lever 'Additional CO2 Storage Injection Capacity' keeps that cost down (see [Carbon Capture and Sequestration](carbon-capture-and-sequestration)).  The EPS does not add a storage cost to the DAC cost itself.
 
 ## Required DAC Scale
 
@@ -30,3 +31,6 @@ In other words, models that include DAC find that it would be needed on a scale 
 > According to market research by IBISWorld, a leading business intelligence firm, the total revenues for the oil and gas drilling sector came to $2 trillion in 2017...  Since the 2017 estimates for worldwide gross domestic product range between $75 trillion and $87.5 trillion, the oil and gas drilling sector currently makes up something between 2% and 3% of the global economy.
 
 It is difficult to envision DAC spending of one to several times the size of the oil industry, even with significant policy support.  Therefore, policymakers may achieve better results by emphasizing emissions reduction approaches that are more technologically mature and more likely to be deployed at large scale, such as renewable energy production, energy efficiency, industrial material efficiency, etc.
+
+---
+*This page was last updated in version 5.0.0.*

@@ -8,7 +8,7 @@ The EPS has been designed to avoid double-counting the effects of policies on mo
 
 This can pose a challenge for pricing policies (especially a carbon tax), which may incentivize a wide variety of actions to reduce emissions.  For example, a carbon tax applied to the Transportation sector may make driving fossil fuel-powered vehicles more expensive, reducing demand for travel.  It may also increase the attractiveness of electric vehicles (EVs) relative to fossil fuel-powered vehicles, leading to a change in the market shares of these types of vehicles.  In other words, it may lead both to a shift in demand for transportation services and to technology switching.
 
-In the Energy Policy Simulator, some actions that may be undertaken to lower emissions are either price-driven or are governed by a separate policy lever particular to that action, not both.  For example, changes in demand for building services (such as how often occupants choose to use their lights, air conditioning, or cooking appliances) are price-driven; there is no policy lever that allows the user to explicitly set a reduction in demand for building services.  In contrast, industries converting their manufacturing processes that run on natural gas to run on electricity is governed by a separate policy lever (an industrial electrification policy), and this conversion will not be undertaken solely due to changes in the cost of natural gas or electricity.
+In the Energy Policy Simulator, some actions that may be undertaken to lower emissions are either price-driven or are governed by a separate policy lever particular to that action, not both.  For example, changes in demand for building services (such as how often occupants choose to use their lights, air conditioning, or cooking appliances) are price-driven; there is no policy lever that allows the user to explicitly set a reduction in demand for building services.  In contrast, the conversion of land to forest (afforestation) is governed by a separate policy lever for each land use action, and it will not be undertaken solely due to changes in prices.
 
 ## Combining Multiple Policies
 
@@ -24,9 +24,9 @@ The EPS adjusts EV market share based on policies that affect fuel price, reflec
 
 It is possible to get around this problem by performing an analysis of policy contributions to your metric of interest by enabling each policy within the policy package in turn, noting the effect, then disabling it and repeating for the next policy.  At the end, it scales the components so they sum to the policy package's total effect.  This "policy-enabling" procedure would correctly ascribe 50% of the effect on EV deployment in our example above to the sales mandate and 50% to the carbon tax.  Unfortunately, because only one policy is ever enabled at a given time, it fails to capture policy interactions.  Thus, there are pluses and minuses to each approach.
 
-Both methods provide valuable insight and researchers studying these topics should consider evaluating policies from both perspectives.  The [ContributionTest Python script](testing-policy-contributions) included with the Energy Policy Simulator can be configured to use either policy-disabling (the default) or policy-enabling calculation modes.  The wedge diagrams and cost curves available through the web interface use only policy-disabling analysis, as as this approach minimizes inaccuracy for most use cases.
+Both methods provide valuable insight and researchers studying these topics should consider evaluating policies from both perspectives.  The [ContributionTest Python script](testing-policy-contributions) included with the Energy Policy Simulator can be configured to use either policy-disabling (the default) or policy-enabling calculation modes.  The wedge diagrams and cost curves available through the web interface use only policy-disabling analysis, as this approach minimizes inaccuracy for most use cases.
 
-* **Update:** As of EPS 3.1.0, the web interface uses a new, more advanced procedure for allocating policies' contributions to GHG abatement within a policy package (i.e., for wedge thicknesses or cost curve box widths).  This is a refinement of the "policy-disabling" procedure described above that breaks the output metric (GHG abatement) into sectors, tests the effects of each policy on each sector, and assembles the final impact of each policy by summing across sectors.  There are certain other refinements in the new procedure as well.  This avoids many of the problems formerly associated with overlapping policy effects.  A detailed description of the new procedure is [available here](calculating-wedge-diagrams-and-cost-curves).
+* As of EPS 3.1.0, the web interface uses a more advanced procedure for allocating policies' contributions to GHG abatement within a policy package (i.e., for wedge thicknesses or cost curve box widths).  This is a refinement of the "policy-disabling" procedure described above that breaks the output metric (GHG abatement) into sectors, tests the effects of each policy on each sector, and assembles the final impact of each policy by summing across sectors.  There are certain other refinements in the new procedure as well.  This avoids many of the problems formerly associated with overlapping policy effects.  A detailed description of the new procedure is [available here](calculating-wedge-diagrams-and-cost-curves).
 
 ## Selecting the Best Approach for Each Modeled Action
 
@@ -46,6 +46,7 @@ The following table lists which approach is used to govern which types of action
 | Transportation | Fuel supply blending | no | yes | LCFS |
 | Transportation | Efficiency of new vehicles of a given technology | yes | yes | additive: standards, parameterized feebate<sup>A</sup> |
 | Transportation | Mode shifting (e.g. shifting trips from LDVs to buses) | no | yes | TDM |
+| Transportation | Average vehicle loading (passengers or tons per vehicle) | no | yes | vehicle loading |
 | Transportation | Conventional pollutant reduction | no | yes | standards |
 | Electricity<sup>B</sup> | Technology choice for new power plants | yes | yes | floors: RPS, ban new plant types, mandated capacity construction |
 | Electricity | Flexibility provision | no | yes | demand response |
@@ -57,15 +58,17 @@ The following table lists which approach is used to govern which types of action
 | Buildings | Change in efficiency of new building components | yes | yes | additive: building codes, rebate, labeling |
 | Buildings | Accelerated retrofitting | no | yes | commercial and residential retrofitting |
 | Buildings | Distributed solar PV deployment | no | yes | RPS tranche, parameterized subsidy<sup>C</sup> |
-| Industry | Change in demand for industrial products | yes | yes | additive: material efficiency / longevity / re-use, shift to non-animal products |
-| Industry | Technology choice (e.g. natural gas vs. electric production processes) | no | yes | fuel switching |
-| Industry | Change in energy efficiency of production | no | yes | standards, waste heat recovery |
+| Industry | Change in demand for industrial products | yes | yes | additive: material efficiency / longevity / re-use, remanufacturing, shift to non-animal products |
+| Industry | Technology choice for new equipment (e.g. natural gas vs. electric heat) | yes | yes | additive: shifts of new equipment to electricity or to an alternate fuel, applied after the price-driven choice |
+| Industry | Production pathway for new iron and steel and cement capacity | yes | yes | floors: minimum share of new capacity by pathway, carbon intensity standards |
+| Industry | Early retirement of preexisting equipment | no | yes | floor: minimum share of start-year equipment retired |
+| Industry | Change in energy efficiency of production | yes | yes | floors: efficiency standards, minimum deployment of waste heat recovery and process efficiency measures |
 | Industry | Process emissions abatement | yes | yes | additive: 11 levers (including agriculture) |
 | District Heat<sup>B</sup> | Technology choice (fuel switching) | no | yes | fuel switching |
 | District Heat | Efficiency | no | yes | CHP |
 | LULUCF | All actions | no | yes | each action has its own lever |
-| CCS | Amount of deployment | no | yes | industrial CCS deployment |
-| Hydrogen Supply<sup>B</sup> | Technology choice (e.g. methane reforming, electrolysis, etc.) | no | yes | production pathway switching |
+| CCS | Amount of deployment (industry) | yes | yes | floor: minimum required share of CCS |
+| Hydrogen Supply<sup>B</sup> | Technology choice (e.g. methane reforming, electrolysis, etc.) | yes | yes | floors: required clean hydrogen shares (production subsidy, contract for difference and capital grant act through cost) |
 | Geoengineering | Amount of deployment | no | yes | direct air capture, enhanced rock weathering |
 | R&D | Amount of progress achieved | no | yes | separate levers for each technology |
 | Fuel Trade | Quantities of fuels imported/exported | yes | yes | reduce exports |
@@ -88,5 +91,12 @@ Key to acronyms used in this table:
 * T&D = transmission and distribution
 * TDM = transportation demand management
 
+## Counting Jobs and Feedbacks Once
+
+Some double counting can arise inside the model's own calculations, and the EPS avoids it in two places.
+
+* **The macroeconomic feedback.**  Last year's indirect and induced output changes this year's physical industrial production (see the [Macroeconomic Feedbacks](macro-feedbacks) page).  The input-output model already counts the supply chain and household effects of output as indirect and induced output.  If the same production change were also booked as direct revenue for the input-output model, those effects would be counted twice and would compound from year to year.  The industry revenue handed to the input-output model is therefore calculated from a version of the production change that leaves out the feedback term ('Percent Change in Nonfuel Domestic Sales due to Policies for Revenue'), while physical production, energy use, and emissions still follow the feedback.
+* **Labor productivity.**  Policy job changes are the change in each industry's output times its jobs per dollar of output, and the jobs per dollar of output already change over time with labor productivity ('BPCiJpUObIC').  Policy job changes are not divided by a productivity factor a second time, so productivity gains are counted once.
+
 ---
-*This page was last updated in version 4.0.4.*
+*This page was last updated in version 5.0.0.*

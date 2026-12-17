@@ -24,7 +24,7 @@ The Debugging Assistance sheet essentially tests for a variety of conditions tha
 
 - All changes in government cash flow should be accounted for by some combination of the Government Revenue Allocation (GRA) mechanisms, in the [input-output model](io-model).
 
-- All changes in cash flows for all entities should equal these cash flows' contributions to change in output once they have been allocated to ISIC codes, and after accounting for cash flows sent to foreign entities or handled through deficit spending.
+- All changes in cash flows for all entities should equal these cash flows' contributions to change in output once they have been allocated to ISIC codes, and after accounting for cash flows sent to foreign entities, handled through deficit spending, or paid as government transfers. (Subsidy payments and carbon tax rebates to industries move cash without any production behind them, so the model subtracts them from industry revenue before the input-output calculation; the checks 'Sum of Components of Industry Contribution to Change in Domestic Output' and 'Sum of Pre and Post Reallocation Cash Flows' include that subtraction.)
 
 - All expenses and all revenues (so, hence, all cash flows) assigned to the "non-energy industries" cash flow entity must equal the total of these expenses, revenues, and cash flows when distributed among ISIC codes.
 
@@ -44,7 +44,9 @@ Note that by default, changes in electricity price affect demand in the transpor
 
 - Second, there is a one-year delay in the adjustment of electricity price in response to policy effects or changes in demand, so sometimes the problematic sector will show a deviation that starts one year earlier than the deviation in other sectors.
 
-- Finally, you can disable certain feedback loops, to help you isolate the effects of the bug in a particular sector.  On the `Control Settings` sheet, set the variable `BAEPAbCiPC Boolean Are Energy Prices Affected by Changes in Production Costs` to zero and the variable `BDMFL Boolean Disable Macroeconomic Feedback Loops` to one.
+<!-- TODO: the last sentence of the next item was added with the BGSREP work (local branch claude/issue-438-regulated-tariffs-39a43c, #438). It is also true on develop 9858f25e, so it can stay if that branch does not merge; if it merges, add that electricity prices follow suppliers' costs only where the government does not set them -->
+
+- Finally, you can disable certain feedback loops, to help you isolate the effects of the bug in a particular sector.  On the `Control Settings` sheet, set the variable `BAEPAbCiPC Boolean Are Energy Prices Affected by Changes in Production Costs` to zero and the variable `BDMFL Boolean Disable Macroeconomic Feedback Loops` to one.  Setting BAEPAbCiPC to zero stops policy-driven supplier cost changes from feeding back into the prices of fuels other than electricity; electricity prices still follow suppliers' costs with a one-year lag.
 
 ## Testing Sums of Cash Flow Changes
 
@@ -71,4 +73,4 @@ In the event there is a bug, you can examine the sector-specific cash flow total
 Other orange-colored totals work similarly and can point out bugs that you may have introduced in other parts of the EPS.
 
 ---
-*This page was last updated in version 3.0.0.*
+*This page was last updated in version 5.0.0.*

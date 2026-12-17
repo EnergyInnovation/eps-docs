@@ -8,7 +8,7 @@ The Land Use, Land Use Change, and Forestry (LULUCF) sheet in the Energy Policy 
 
 The LULUCF sector is constructed to be relatively flexible because different countries have very different land use challenges. For example, in the U.S., we include non-forest policy levers for wetland restoration and grassland restoration and avoided conversion. In some other countries, deforestation is a major problem unlike in the U.S. Therefore, the policies in this sector are defined based on a researched potential specific to the modeled country (set in input data), and the policy lever specifies a fraction of the potential that is achieved in each year.
 
-The LULUCF sector does not include fuel use. Fuel use by relevant entities is handled in other sectors. For example, wood burning to heat homes in the Buildings sector, and fuel burned in the course of business operations by timber-harvesting companies is included in the "other industries" category in the Industry Sector.
+The LULUCF sector does not include fuel use. Fuel use by relevant entities is handled in other sectors. For example, wood burned to heat homes is counted in the Buildings sector, and fuel burned in the course of business operations by timber-harvesting companies is counted in the "other industries" category in the Industry sector.
 
 ## LULUCF Policies
 
@@ -72,7 +72,7 @@ LULUCF policies may have one or two types of costs associated with them:
 
 - the **maintenance cost**, which is an ongoing cost to maintain the benefits of land previously affected by the policy
 
-For example, the implementation cost of the afforstation/reforestation policy may include things such as hiring workers, buying tree saplings, and paying for equipment to physically plant the trees. The ongoing maintenance costs may include activities such as applying fertilizer, pest control, or irrigation, which need to be repeated every year.
+For example, the implementation cost of the afforestation/reforestation policy may include things such as hiring workers, buying tree saplings, and paying for equipment to physically plant the trees. The ongoing maintenance costs may include activities such as applying fertilizer, pest control, or irrigation, which need to be repeated every year.
 
 Not every policy has each type of cost. Which policies have costs and the magnitude of the costs can vary greatly between different EPS models representing different geographies. (Improved Forest Management can only have implementation costs, not maintenance costs, as this policy must be newly applied to all affected land areas each year.)
 
@@ -100,15 +100,18 @@ We multiply the cumulative total amount of land affected by each policy by the c
 
 ## Allocating Changes in Expenditures and Revenues
 
-As noted above, LULUCF policy expenditures were allocated to cash flow entities proportionate to their ownership of land. We assign the non-energy industries' expenditures to ISIC 01T03, which includes the agriculture and forestry sectors, the major corporate land-owners of relevance for LULUCF policies.
+As noted above, LULUCF policy expenditures were allocated to cash flow entities proportionate to their ownership of land. We assign the non-energy industries' expenditures to ISIC 02 (Forestry and logging), the industry code for the forestry companies that are the major corporate land-owners of relevance for LULUCF policies.
 
 ![LULUCF expenditures allocated](/img/lulucf-Expenditures.png)
 
-The change in revenues from LULUCF policies is all allocated to the "non-energy industries" cash flow entity, and specifically, ISIC 01T03. This is because that ISIC code includes agriculture, forestry, and related activities, and these are the companies that would be providing services such as forest maintenance, restoration, or afforestation.
+The change in revenues from LULUCF policies is all allocated to the "non-energy industries" cash flow entity, and specifically, ISIC 02 (Forestry and logging). This is because forestry companies are the ones that would be providing services such as forest maintenance, restoration, or afforestation. The equations assign all of the revenue to this single code. The six LULUCF levers (forest set-asides, afforestation and reforestation, forest management, avoided deforestation, forest restoration and peatland restoration) are all forest or peatland measures; agricultural land practices such as cropland management are modeled as industry process emissions policies instead (see [Cropland Management](cropland-management)).
+
+<!-- TODO: peatland restoration often takes land out of agriculture; confirm with the model team that ISIC 02 (Forestry and logging) is the intended recipient of its revenue and expenditure -->
+
 
 ![LULUCF revenues allocated](/img/lulucf-Revenues.png)
 
 The labor and government (tax) shares of these revenues are separated out on the [Cross-Sector Totals](cross-sector-totals) sheet.
 
 ---
-*This page was last updated in version 4.0.4.*
+*This page was last updated in version 5.0.0.*

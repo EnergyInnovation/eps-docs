@@ -4,6 +4,8 @@ title: Output Graphs Available in the Web Interface
 
 The web interface allows the user to visualize Energy Policy Simulator (EPS) results through a variety of output graphs.  There are more than 200 different output graphs available to be displayed in the web interface.  However, which graphs are shown in the web interface may be customized for different EPS country or regional adaptations.  Many graphs include more than one data series, such as a graph of power plant capacity by plant type (coal, nuclear, hydro, etc.). (Thousands more are available in the [downloadable version](download) of the EPS.)
 
+<!-- TODO: WebAppData.xlsx (sheet OutputGraphs) has Include = 0 for four graphs this page describes: "Per Unit GDP" under Emissions: CO2e, "Per Unit GDP" under Emissions: Energy-Related CO2, "Per Unit GDP" under Energy Consumption, and "CCS Capital Equipment" under Technology Costs. The U.S. web app does not show them. Staff to decide whether to keep them on this page (the page covers all regions) or drop them. -->
+
 ## List of Output Graphs
 
 * ### Emissions: CO<sub>2</sub>e
@@ -73,7 +75,7 @@ The web interface allows the user to visualize Energy Policy Simulator (EPS) res
 
   * **Carbon Captured by End Use**
 
-    _CO<sub>2</sub> emissions captured by power plant type or industry category_
+    _CO<sub>2</sub> emissions captured by power plant type, industry category, hydrogen production, or direct air capture_
 
 * ### Emissions (by Pollutant)
 
@@ -127,7 +129,9 @@ The web interface allows the user to visualize Energy Policy Simulator (EPS) res
 
   * **By Sector**
 
-    _Economy-wide CO<sub>2</sub>e emissions from combustion of fuels for energy purposes broken out by sector (District Heat & Hydrogen, Water & Waste, Agriculture, Buildings, Transportation, Electricity, Industry, Geoengineering)_
+    _Economy-wide CO<sub>2</sub>e emissions from combustion of fuels for energy purposes broken out by sector (District Heat & Hydrogen, Agriculture, Buildings, Transportation, Electricity, Industry, Geoengineering)_
+
+    <!-- TODO: WebAppData.xlsx (sheet OutputGraphs, row 31, "Energy-Related CO2 / By Sector") plots seven series and has none for Water & Waste. Its Industry series is 'Output Energy Related CO2 Emissions by Sector[industry sector]', which subtracts the agriculture and water and waste industries, and 'Output Energy Related CO2 Emissions from Waste Management' is not plotted, so the stack leaves out energy-related CO2 from water and waste. Not in webapp-handoff.md; add a series for it, or confirm the omission is intended. -->
 
   * **By Sector (reallocated energy carriers)**
 
@@ -135,7 +139,7 @@ The web interface allows the user to visualize Energy Policy Simulator (EPS) res
 
   * **By Fuel Type**
 
-    _Economy-wide CO<sub>2</sub>e emissions from combustion of fuels for energy purposes broken out by fuel type_
+    _Economy-wide CO<sub>2</sub>e emissions from combustion of fuels for energy purposes broken out by fuel type (hard coal and lignite, natural gas, crude oil, refined petroleum fuels, and biomass, biofuels and municipal solid waste; captured CO<sub>2</sub> from direct air capture is also plotted)_
 
   * **Per Unit GDP**
 
@@ -143,7 +147,7 @@ The web interface allows the user to visualize Energy Policy Simulator (EPS) res
 
 * ### Effects by Policy: CO<sub>2</sub>e Wedge Diagrams
 
-  _These graphs present the relative impact of each enabled policy in a scenario in terms of the change in CO<sub>2</sub>e emissions. The "Total" wedge diagram includes all emission from the modeled region, while the sector-specific wedge diagrams only include direct emissions from those sectors.  Note that policies affectiong one sector may impact emissions in other sectors.  For example, electrification of industry (an Industry Sector policy) may affect emissions from the Electricity Sector.  Therefore, viewing a sector-specific wedge diagram may not show the full emissions impacts of that sector's policies.  For a detailed description of how wedge thicknesses are calculated, see [Calculating Wedge Diagrams and Cost Curves](calculating-wedge-diagrams-and-cost-curves)._
+  _These graphs present the relative impact of each enabled policy in a scenario in terms of the change in CO<sub>2</sub>e emissions. The "Total" wedge diagram includes all emissions from the modeled region, while the sector-specific wedge diagrams only include direct emissions from those sectors.  Note that policies affecting one sector may impact emissions in other sectors.  For example, electrification of industry (an Industry Sector policy) may affect emissions from the Electricity Sector.  Therefore, viewing a sector-specific wedge diagram may not show the full emissions impacts of that sector's policies.  For a detailed description of how wedge thicknesses are calculated, see [Calculating Wedge Diagrams and Cost Curves](calculating-wedge-diagrams-and-cost-curves)._
 
   * **Total**
 
@@ -161,7 +165,7 @@ The web interface allows the user to visualize Energy Policy Simulator (EPS) res
 
 * ### Effects by Policy: CO<sub>2</sub>e Abatement Cost Curve
 
-  _These graphs show the abatement and cost-effectiveness of each policy. Each policy is displayed as a box whose horizontal width is based on the average annual abatement attributed to that policy (with abatement atributions made using the same procedure as in the wedge diagrams above) through 2050 or 2030. The height of each box, above or below the X-axis, is the average cost per ton CO<sub>2</sub>e abated. This is calculated by dividing the cumulative CO<sub>2</sub>e emissions reductions attributed to a given policy through 2050 or 2030 by the net present value of the policy-induced change in capital, operational, and fuel expenditures caused by that policy through 2050 or 2030._
+  _These graphs show the abatement and cost-effectiveness of each policy. Each policy is displayed as a box whose horizontal width is based on the average annual abatement attributed to that policy (with abatement attributions made using the same procedure as in the wedge diagrams above) through 2050 or 2030. The height of each box, above or below the X-axis, is the average cost per ton CO<sub>2</sub>e abated. This is calculated by dividing the cumulative CO<sub>2</sub>e emissions reductions attributed to a given policy through 2050 or 2030 by the net present value of the policy-induced change in capital, operational, and fuel expenditures caused by that policy through 2050 or 2030._
 
   * **NPV through 2050**
 
@@ -171,7 +175,7 @@ The web interface allows the user to visualize Energy Policy Simulator (EPS) res
 
   * **Change in CapEx + OpEx**
 
-    _This graph shows one way to represent the overall costs of a policy package: the change in capital expenditures, fuel and operational expenditures (including labor), and additional carbon tax on process emissions. This graph displays each of these components in addition to their sum. Revenue-neutral taxes (i.e. taxes that are fully rebated to businesses and consumers, according to the policy package's [Government Revenue Accounting settings](io-model), controlled by levers in the policy selector pane) and revenue-neutral subsidies (similarly controlled by Government Revenue Accounting settings) are considered cash transfers rather than capital and operational expenditures and are therefore added to or subtracted from the metric such that the total excludes these cash transfers. The "Change in CapEx and OpEx" reports only changes in amounts paid and excludes changes in amounts received (which always equal the changes in amounts paid). The changes in amounts paid can be positive or negative. For example, if a policy causes consumers to buy less fuel, then the “Change in CapEx and OpEx” will be negative (because consumers are spending less money on fuel as a result of the policy package). It does not matter that the fuel industry is receiving less money, because changes in receipts are excluded from this cost metric._
+    _This graph shows one way to represent the overall costs of a policy package: the change in capital expenditures, fuel and operational expenditures (including labor), and additional carbon tax on process emissions. This graph displays each of these components in addition to their sum, and also a "Tax Rebate (Net)" line for the rebated taxes less subsidies that are taken out of the total. Revenue-neutral taxes (i.e. taxes that are fully rebated to businesses and consumers, according to the policy package's [Government Revenue Accounting settings](io-model), controlled by levers in the policy selector pane) and revenue-neutral subsidies (similarly controlled by Government Revenue Accounting settings) are considered cash transfers rather than capital and operational expenditures and are therefore added to or subtracted from the metric such that the total excludes these cash transfers. The "Change in CapEx and OpEx" reports only changes in amounts paid and excludes changes in amounts received (which always equal the changes in amounts paid). The changes in amounts paid can be positive or negative. For example, if a policy causes consumers to buy less fuel, then the “Change in CapEx and OpEx” will be negative (because consumers are spending less money on fuel as a result of the policy package). It does not matter that the fuel industry is receiving less money, because changes in receipts are excluded from this cost metric._
 
   * **^ Total Only**
 
@@ -191,7 +195,15 @@ The web interface allows the user to visualize Energy Policy Simulator (EPS) res
 
   * **Change in Government Cash Flow by Source**
 
-    _This graph presents the net effects of the selected policies on government cash flow prior to government decisions about how to handle its changes in cash flow (which can be controlled with the Government Revenue Accounting levers in the policy selector pane). This metric is broken out by sources of cash flow changes (Carbon Tax Revenue, Fuel Tax Revenue, EV Subsidy, Vehicle Battery Subsidy, Electric Generation Subsidy, Electricity Capacity Construction Subsidy, Distributed Solar Subsidy, Fuel Subsidy, CCS subsidy, National Debt Interest, Remaining Government Cash Flows). "Remaining Government Cash Flows" is often dominated by changes in tax receipts due to overall growth or shrinkage of the economy (GDP and Employee Compensation) but also includes changes in costs paid by government, such as spending on energy to power government buildings._
+    _This graph presents the net effects of the selected policies on government cash flow prior to government decisions about how to handle its changes in cash flow (which can be controlled with the Government Revenue Accounting levers in the policy selector pane). This metric is broken out by sources of cash flow changes (Carbon Tax Revenue, Carbon Tax Rebates, Fuel Tax Revenue, EV Subsidy, Battery Production Subsidy, CCS Subsidy, Electricity Generation Subsidy, Electricity Capacity Construction Subsidy, Distributed Solar Subsidy, Fuel Subsidy, Clean Heat Subsidy, Process Emissions Subsidy, Hydrogen Production Subsidy, National Debt Interest, Remaining Government Cash Flows), plus their total. "Remaining Government Cash Flows" is often dominated by changes in tax receipts due to overall growth or shrinkage of the economy (GDP and Employee Compensation) but also includes changes in costs paid by government, such as spending on energy to power government buildings._
+
+  * **Change in Total Household Energy Spending**
+
+    _Change in the total annual spending on energy by households (the "labor and consumers" cash flow entity), summed over buildings and transportation_
+
+  * **Change in Energy Spending per Household**
+
+    _The same change divided by the number of households, as a single line_
 
   * **Change in Average Annual Energy Costs per Household**
 
@@ -247,15 +259,15 @@ The web interface allows the user to visualize Energy Policy Simulator (EPS) res
 
   * **Avoided Deaths Wedge Diagram**
 
-    _This graph presents the relative impact of each enabled policy in a scenario in terms of the number of avoided premature deaths_
+    _This graph presents the relative impact of each enabled policy in a scenario in terms of the number of avoided child and adult premature deaths_
 
   * **Percent Change in Deaths**
 
-    _This graph shows the percentage change in the number of deaths occurring each year (relative to the BAU case in that same year)._
+    _This graph shows the percentage change in the number of child and adult premature deaths occurring each year (relative to the BAU case in that same year)._
 
   * **Avoided Deaths by Gender**
 
-    _Annual avoided premature deaths as a result of a policy package disaggregated by gender.  In the U.S. version of the EPS, the available sex categories are based on those categories for which U.S. government data are available (in particular, from the Bureau of Labor Statistics, since we use these categories for job impacts as well as health impacts) and should not be interpreted as a reflection Energy Innovation's views of which gender categories exist or are worthy of being reported separately._
+    _Annual avoided premature deaths as a result of a policy package disaggregated by gender.  In the U.S. version of the EPS, the available sex categories are based on those categories for which U.S. government data are available (in particular, from the Bureau of Labor Statistics, since we use these categories for job impacts as well as health impacts) and should not be interpreted as a reflection of Energy Innovation's views of which gender categories exist or are worthy of being reported separately._
 
   * **Percent Change in Deaths by Gender**
 
@@ -263,7 +275,7 @@ The web interface allows the user to visualize Energy Policy Simulator (EPS) res
 
   * **Avoided Deaths by Race**
 
-    _Annual avoided premature deaths as a result of a policy package disaggregated by race.  In the U.S. version of the EPS, the available race categories are based on those categories for which U.S. government data are available (in particular, from the Bureau of Labor Statistics, since we use these categories for job impacts as well as health impacts) and should not be interpreted as a reflection Energy Innovation's views of which race categories exist or are worthy of being reported separately._
+    _Annual avoided premature deaths as a result of a policy package disaggregated by race.  In the U.S. version of the EPS, the available race categories are based on those categories for which U.S. government data are available (in particular, from the Bureau of Labor Statistics, since we use these categories for job impacts as well as health impacts) and should not be interpreted as a reflection of Energy Innovation's views of which race categories exist or are worthy of being reported separately._
 
   * **Percent Change in Deaths by Race**
 
@@ -271,7 +283,7 @@ The web interface allows the user to visualize Energy Policy Simulator (EPS) res
 
   * **Avoided Deaths by Hispanic or Latino Status**
 
-    _Annual avoided premature deaths as a result of a policy package disaggregated by Hispanic or Latino status.  In the U.S. version of the EPS, the available Hispanic or Latino status categories are based on those categories for which U.S. government data are available (in particular, from the Bureau of Labor Statistics, since we use these categories for job impacts as well as health impacts) and should not be interpreted as a reflection Energy Innovation's views of which Hispanic or Latino status categories exist or are worthy of being reported separately._
+    _Annual avoided premature deaths as a result of a policy package disaggregated by Hispanic or Latino status.  In the U.S. version of the EPS, the available Hispanic or Latino status categories are based on those categories for which U.S. government data are available (in particular, from the Bureau of Labor Statistics, since we use these categories for job impacts as well as health impacts) and should not be interpreted as a reflection of Energy Innovation's views of which Hispanic or Latino status categories exist or are worthy of being reported separately._
 
   * **Percent Change in Deaths by Hispanic or Latino Status**
 
@@ -337,7 +349,7 @@ The web interface allows the user to visualize Energy Policy Simulator (EPS) res
 
   * **Generation**
 
-    _Annual electricity generation by power plant type, including distributed solar and behind-the-meter gas_
+    _Annual electricity generation by power plant type, including distributed solar, behind-the-meter gas, imported electricity, and the output of dedicated wind and solar plants built to supply hydrogen production_
 
   * **Policy-Driven Change in Generation**
 
@@ -345,7 +357,7 @@ The web interface allows the user to visualize Energy Policy Simulator (EPS) res
 
   * **Capacity**
 
-    _Annual electricity generation capacity by power plant type, including distributed solar and behind-the-meter gas_
+    _Annual electricity generation capacity by power plant type, including distributed solar, behind-the-meter gas, grid and hybrid battery storage, and dedicated wind and solar capacity built to supply hydrogen production_
 
   * **Policy-Driven Change in Capacity**
 
@@ -373,6 +385,8 @@ The web interface allows the user to visualize Energy Policy Simulator (EPS) res
 
     _Construction cost per unit of new electricity generation capacity by power plant type in 2025, 2030, 2040, and 2050 (after any subsidies for power plant construction)_
 
+  <!-- TODO: WebAppData.xlsx (sheet OutputGraphs, rows 124 and 125) gives "Marginal Dispatch Cost of Electricity" and "Curtailed Electricity from Renewables" the first-tier menu name "Electricity: Levelized Costs, Curtailment, Emissions and Water Use", while the other four graphs in this group use "Electricity: Construction Costs, Curtailment, Emissions and Water Use". The web app would show two menus. Not in webapp-handoff.md; make the names match. -->
+
   * **Marginal Dispatch Cost of Electricity**
 
     _Annual average marginal dispatch cost of electricity, reported in currency units per MWh_
@@ -391,27 +405,27 @@ The web interface allows the user to visualize Energy Policy Simulator (EPS) res
 
   * **Water Consumption by Power Plants**
 
-    _Annual water withdrawals (water taken and not returned to the water body, i.e. evaporated) by power plant type_
+    _Annual water consumption (water taken and not returned to the water body, i.e. evaporated) by power plant type_
 
-* ### Electricity: Hourly Dispatch 
+* ### Electricity: Hourly Dispatch and Demand
 
-  _Hourly dispatch by power plant type for the following days:_
+  _Hourly electricity demand by sector and hourly dispatch by power plant type, for the following days, in 2050 and in 2025:_
 
-  * **2050, Representative Day 1** through **Representative Day 4**
+  * **Demand** graphs show hourly electricity demand by sector (residential and commercial buildings by component, data centers, transportation by vehicle type, industry by industry category, district heat, hydrogen production and geoengineering)
 
-    _The four representative (average) seasonal days that make up the model's electricity timeslices_
+  * **Dispatch** graphs show hourly generation by power plant type, together with imports, exports, curtailed wind and solar, distributed generation and demand altering technologies (batteries, demand response and pumped hydro)
 
-  * **2050, Net Peak Summer Day**
+  The days shown are:
 
-  * **2050, Net Peak Winter Day**
+  * **Representative Day 1** through **Representative Day 4**
 
-    _The summer and winter peak days used in reliability calculations, on which demand net of variable renewable output is highest_
+    _Each representative day is the average day of a cluster of days with similar net load, so it is not tied to one calendar season. The four clusters together with the two net peak groups cover every day of the year; the number of days in each is set in the input data ('SHELF Days per Electricity Timeslice')._
 
-  * **2025, Representative Day 1** through **Representative Day 4**
+  * **Net Peak Summer Day**
 
-  * **2025, Net Peak Summer Day**
+  * **Net Peak Winter Day**
 
-  * **2025, Net Peak Winter Day**
+    _The average day of a small group of summer, or winter, days with the highest net load (demand minus wind and solar output), which the model uses in its reliability calculations. In the U.S. input data the groups hold 11 summer days and 10 winter days._
 
 
 * ### Transport: Vehicles by Technology
@@ -494,11 +508,11 @@ The web interface allows the user to visualize Energy Policy Simulator (EPS) res
 
   * **By Industrial Process (Thermal Fuels, Excluding Feedstocks)**
 
-    _Annual Industry sector thermal fuel use by industrial process (boilers & steam, nonboiler low temp, nonboiler medium temp, nonboiler high temp, cooling, machine drive, other processes), excluding feedstocks_
+    _Annual Industry sector thermal fuel use by industrial process (heat below 100 C, heat 100 to 200 C, heat 200 to 500 C, heat 500 to 1000 C, heat above 1000 C, cooling, machine drive, other processes, facility HVAC, facility lighting, other nonprocess), excluding feedstocks_
 
   * **By Industrial Process (Electricity)**
 
-    _Annual Industry sector electricity use by industrial process (boilers & steam, nonboiler low temp, nonboiler medium temp, nonboiler high temp, cooling, machine drive, other processes)_
+    _Annual Industry sector electricity use by industrial process (heat below 100 C, heat 100 to 200 C, heat 200 to 500 C, heat 500 to 1000 C, heat above 1000 C, cooling, machine drive, other processes, facility HVAC, facility lighting, other nonprocess)_
 
 * ### Industry: CO<sub>2</sub>e Emissions
 
@@ -546,7 +560,9 @@ The web interface allows the user to visualize Energy Policy Simulator (EPS) res
 
   * **Energy Use By Building Type**
 
-    _Annual Buildings sector energy consumption by building type (commercial, rural residential, urban residential)_
+    _Annual Buildings sector energy consumption by building type (the model has four building types: commercial, rural residential, urban residential and data centers)_
+
+    <!-- TODO: G58 (web app items D11 to D13 in webapp-handoff.md; the direct-emissions graph needs no change today because data center fuels other than electricity are zero): WebAppData.xlsx (sheet OutputGraphs) lists only commercial, rural residential and urban residential for this graph and for the two building-type emissions graphs below, so data centers are missing from all three graphs. The model's 'Building Type' subscript has the data centers element; the web app rows need adding. -->
 
   * **Energy Use By Energy Source**
 
@@ -563,6 +579,34 @@ The web interface allows the user to visualize Energy Policy Simulator (EPS) res
   * **Emissions by Building Type and End Use (reallocated energy carriers)**
 
     _Annual Buildings sector direct and indirect CO<sub>2</sub>e emissions by building type and building component (indirect emissions associated with generating electricity, district heat, or hydrogen used in buildings is reallocated to the building type/component consuming that fuel)_
+
+* ### District Heat and Hydrogen
+
+  * **Hydrogen Production by Technology**
+
+    _Annual hydrogen production by production pathway (for example electrolysis and natural gas based pathways)_
+
+  * **Hydrogen Demand by End Use**
+
+    _Annual hydrogen demand by end use (shipping, aviation, road transport, electricity generation, refining, chemicals, steel, cement, other industry, buildings, geoengineering, and district heat and hydrogen)_
+
+  * **Hydrogen Supplied to Industry by Production Pathway**
+
+    _Annual hydrogen supplied to the industry sector, by the pathway that produced it_
+
+  * **Hydrogen Exports by Production Pathway**
+
+    _Annual hydrogen exported, by production pathway (production minus the hydrogen supplied to the sectors of the region)_
+
+  * **Water Consumption by Hydrogen Plants**
+
+    _Annual water consumed by hydrogen plants, by production pathway_
+
+  * **District Heat Production by Fuel**
+
+    _Annual district heat provided by dedicated (non-CHP) heat facilities, by fuel_
+
+  <!-- TODO: G56 (web app item D10 in webapp-handoff.md): WebAppData.xlsx (sheet OutputGraphs), "Water Consumption by Hydrogen Plants": two of the seven series ([hydrocarbon partial oxidation] and [electrolysis with guaranteed clean electricity]) name 'Water Consumed by Hydrogen Plants' (liters) instead of 'Output Water Consumed by Hydrogen Plants' (water output units), so those two series would be plotted in the wrong units -->
 
 * ### Energy Consumption
 
@@ -625,6 +669,34 @@ The web interface allows the user to visualize Energy Policy Simulator (EPS) res
   * **Hydrogen Consumption**
 
     _Annual hydrogen consumption_
+
+* ### Fossil Fuel Use (by Fuel, by End Use)
+
+  _Annual fossil fuel use by end use: electricity generation, each transportation vehicle type (light-duty vehicles, heavy-duty vehicles, aircraft, rail, ships and motorbikes), residential and commercial space heating, residential and commercial water heating and other uses, nine groups of industries (oil and gas extraction and pipelines, petroleum refining, chemicals, iron and steel, cement glass and other minerals, other manufacturing, agriculture and forestry, mining and construction, and water and waste), district heat, hydrogen production and carbon removal. Industry end uses include fuels used as feedstocks, so each fuel adds up to its total use._
+
+  * **All Fossil Fuels (Excluding Crude Oil)**
+
+    _Coal, natural gas and refined petroleum fuels together. Crude oil is left out because it is refinery input, and adding it would count the refined products twice_
+
+  * **Coal (Hard Coal and Lignite)**
+
+  * **Natural Gas**
+
+  * **Refined Petroleum Fuels (Excluding Crude Oil)**
+
+    _Petroleum gasoline, petroleum diesel, jet fuel and kerosene, heavy or residual fuel oil, and LPG (propane and butane)_
+
+  * **Petroleum Gasoline**
+
+  * **Petroleum Diesel**
+
+  * **Jet Fuel and Kerosene**
+
+  * **Heavy or Residual Fuel Oil**
+
+  * **LPG Propane and Butane**
+
+  * **Crude Oil (Refinery Input)**
 
 * ### Exports, Imports, Production, and Consumption
 
@@ -759,4 +831,4 @@ The web interface allows the user to visualize Energy Policy Simulator (EPS) res
     _Capital cost of hydrogen production equipment to produce one kilogram H<sub>2</sub> per year via electrolysis_
 
 ---
-*This page was last updated in version 4.0.6.*
+*This page was last updated in version 5.0.0.*
